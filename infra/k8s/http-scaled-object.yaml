@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: charming-keller-2a212b4afa-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-8390d8-coll-3dbc8dfa77814833b2a29b9073cd679d/ # e.g. /infallible-naveen-... charming-keller-2a212b4afa/
+  scaleTargetRef:
+    name: charming-keller-2a212b4afa-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: charming-keller-2a212b4afa-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

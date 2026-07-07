@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: charming-keller-2a212b4afa-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: charming-keller-2a212b4afa
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
